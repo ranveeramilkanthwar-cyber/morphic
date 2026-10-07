@@ -71,3 +71,5 @@ if __name__=="__main__":
 <!-- feat: bootstrap FastAPI app with CORS middleware -->
 
 <!-- feat: define product catalog (4 premium products) -->
+
+<!-- feat: GET /api/products with filtering -->
