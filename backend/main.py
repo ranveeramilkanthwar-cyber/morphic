@@ -73,3 +73,5 @@ if __name__=="__main__":
 <!-- feat: define product catalog (4 premium products) -->
 
 <!-- feat: GET /api/products with filtering -->
+
+<!-- feat: GET /api/products/:id single product -->
