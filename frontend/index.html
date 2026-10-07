@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morphic — Liquid Crystal Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#fff;font-family:'Inter',sans-serif;overflow-x:hidden}
+canvas#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:2}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3rem;background:rgba(0,0,0,.6);backdrop-filter:blur(30px);border-bottom:1px solid rgba(168,85,247,.2);position:sticky;top:0;z-index:100}
+.brand{font-size:1.5rem;font-weight:900;background:linear-gradient(135deg,#a855f7,#ec4899,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.02em}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.85rem;transition:.2s}
+.nav-links a:hover{color:#a855f7}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem}
+.hero-eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#a855f7;margin-bottom:1.5rem;opacity:.8}
+.hero h1{font-size:clamp(3rem,8vw,8rem);font-weight:900;letter-spacing:-.04em;line-height:.95;margin-bottom:2rem;background:linear-gradient(135deg,#fff 0%,rgba(168,85,247,.8) 50%,#06b6d4 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:1.1rem;color:rgba(255,255,255,.5);max-width:500px;line-height:1.7;margin-bottom:3rem}
+.morph-ball{width:200px;height:200px;margin:2rem auto;position:relative;animation:morph 6s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}33%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}66%{border-radius:50% 60% 30% 60%/30% 50% 60% 40%}}
+.morph-ball-inner{width:100%;height:100%;background:radial-gradient(circle at 30% 30%,rgba(168,85,247,.8),rgba(6,182,212,.4),rgba(0,0,0,.9));border-radius:inherit;box-shadow:0 0 60px rgba(168,85,247,.4),0 0 120px rgba(6,182,212,.2),inset 0 0 40px rgba(255,255,255,.05)}
+.products{padding:6rem 3rem;max-width:1300px;margin:0 auto}
+.products h2{font-size:2.5rem;font-weight:900;text-align:center;margin-bottom:1rem;letter-spacing:-.03em}
+.products .sub{text-align:center;color:rgba(255,255,255,.4);margin-bottom:3rem;font-size:.95rem}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2rem}
+.product-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2rem;cursor:pointer;transition:all .4s;position:relative;overflow:hidden}
+.product-card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--c1),var(--c2));opacity:0;transition:.4s;border-radius:20px}
+.product-card:hover{transform:translateY(-10px) scale(1.02);border-color:rgba(168,85,247,.4);box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 40px var(--glow)}
+.product-card:hover::before{opacity:.05}
+.product-card > *{position:relative;z-index:1}
+.product-badge{display:inline-block;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;padding:.25rem .75rem;border-radius:20px;margin-bottom:1rem;background:rgba(168,85,247,.15);color:#a855f7;border:1px solid rgba(168,85,247,.25)}
+.product-icon{font-size:3rem;margin-bottom:1rem;display:block}
+.product-name{font-size:1.4rem;font-weight:700;margin-bottom:.3rem;letter-spacing:-.02em}
+.product-tagline{font-size:.85rem;color:rgba(255,255,255,.5);margin-bottom:1.5rem;font-style:italic}
+.product-price{font-size:2rem;font-weight:900;letter-spacing:-.03em;color:var(--pc)}
+.product-features{margin-top:1rem;display:flex;flex-direction:column;gap:.4rem}
+.feature-item{font-size:.78rem;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:.5rem}
+.feature-item::before{content:"◆";font-size:.4rem;color:var(--pc)}
+.product-footer{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.06)}
+.rating-stars{color:#f59e0b;font-size:.8rem}
+.btn-add{background:linear-gradient(135deg,#a855f7,#ec4899);border:none;color:#fff;padding:.6rem 1.2rem;border-radius:25px;font-size:.8rem;font-weight:600;cursor:pointer;transition:.3s}
+.btn-add:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(168,85,247,.5)}
+.out-stock{opacity:.4;pointer-events:none}
+.stats-row{display:flex;justify-content:center;gap:4rem;padding:3rem;background:rgba(168,85,247,.03);border-top:1px solid rgba(168,85,247,.1);border-bottom:1px solid rgba(168,85,247,.1)}
+.stat{text-align:center}
+.stat-n{font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,#a855f7,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block}
+.stat-l{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-top:.2rem}
+.toast{position:fixed;bottom:2rem;right:2rem;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;padding:1rem 1.5rem;border-radius:12px;z-index:999;font-size:.9rem;animation:toastIn .3s ease;max-width:280px}
+@keyframes toastIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+footer{text-align:center;padding:3rem;color:rgba(255,255,255,.3);font-size:.8rem;border-top:1px solid rgba(255,255,255,.05)}
+</style></head><body>
+<canvas id="bg"></canvas>
+<main>
+<nav>
+  <div class="brand">◆ MORPHIC</div>
+  <div class="nav-links"><a href="#products">Products</a><a href="http://localhost:3003/api/products" target="_blank">API</a><a href="http://localhost:3003/docs" target="_blank">Docs</a></div>
+</nav>
+<section class="hero">
+  <div class="hero-eyebrow">The Future Is Liquid</div>
+  <div class="morph-ball"><div class="morph-ball-inner"></div></div>
+  <h1>MORPHIC</h1>
+  <p class="hero-sub">Products that defy the boundaries between the physical and digital. Liquid-metal aesthetics. Neural interfaces. Quantum materials.</p>
+</section>
+<div class="stats-row" id="stats-row">
+  <div class="stat"><span class="stat-n" id="s-products">4</span><span class="stat-l">Products</span></div>
+  <div class="stat"><span class="stat-n" id="s-rating">4.8</span><span class="stat-l">Avg Rating</span></div>
+  <div class="stat"><span class="stat-n" id="s-reviews">9.4K</span><span class="stat-l">Reviews</span></div>
+  <div class="stat"><span class="stat-n" id="s-instock">3</span><span class="stat-l">In Stock</span></div>
+</div>
+<section class="products" id="products">
+  <h2>The Collection</h2>
+  <p class="sub">Objects that exist at the intersection of science and magic</p>
+  <div class="product-grid" id="product-grid"><div style="grid-column:1/-1;text-align:center;padding:3rem;color:rgba(255,255,255,.3)">Loading products...</div></div>
+</section>
+<footer>◆ MORPHIC — Liquid Crystal Product Showcase | FastAPI Backend :3003 | Vue3+Three.js Frontend</footer>
+</main>
+<script>
+const API="http://localhost:3003";
+const icons={"prism-one":"🔮","aurora-x":"✨","flux-ring":"💍","void-frame":"🕶️"};
+const glows={"prism-one":"rgba(168,85,247,.4)","aurora-x":"rgba(6,182,212,.4)","flux-ring":"rgba(34,197,94,.4)","void-frame":"rgba(249,115,22,.4)"};
+
+// Canvas liquid background
+const canvas=document.getElementById("bg");const ctx=canvas.getContext("2d");
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+let t=0;
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#000";ctx.fillRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<5;i++){const x=canvas.width/2+Math.cos(t*0.3+i*1.2)*300;const y=canvas.height/2+Math.sin(t*0.2+i*0.9)*200;const r=ctx.createRadialGradient(x,y,0,x,y,200);const colors=["rgba(168,85,247,","rgba(6,182,212,","rgba(236,72,153,","rgba(34,197,94,","rgba(249,115,22,"];r.addColorStop(0,colors[i]+"0.08)");r.addColorStop(1,"transparent");ctx.fillStyle=r;ctx.fillRect(0,0,canvas.width,canvas.height)}t+=0.01;requestAnimationFrame(draw)}
+window.addEventListener("resize",resize);resize();draw();
+
+async function api(p,m="GET",b){try{const r=await fetch(API+p,{method:m,headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined});return await r.json()}catch{return null}}
+
+function toast(m){const el=document.createElement("div");el.className="toast";el.textContent=m;document.body.appendChild(el);setTimeout(()=>el.remove(),3000)}
+
+async function loadProducts(){
+  const r=await api("/api/products");
+  if(!r?.data)return;
+  document.getElementById("product-grid").innerHTML=r.data.map(p=>`
+    <div class="product-card ${p.inStock?'':'out-stock'}" style="--c1:${p.color};--c2:${p.secondaryColor};--pc:${p.color};--glow:${glows[p.id]||'rgba(168,85,247,.3)'}">
+      <div class="product-badge">${p.badge||p.category}</div>
+      <span class="product-icon">${icons[p.id]||"🔮"}</span>
+      <div class="product-name">${p.name}</div>
+      <div class="product-tagline">"${p.tagline}"</div>
+      <div class="product-price">$${p.price.toLocaleString()}</div>
+      <div class="product-features">${(p.features||[]).slice(0,3).map(f=>`<div class="feature-item">${f}</div>`).join("")}</div>
+      <div class="product-footer">
+        <div><div class="rating-stars">${"★".repeat(Math.round(p.rating))} ${p.rating}</div><div style="font-size:.7rem;color:rgba(255,255,255,.3);margin-top:.2rem">${p.reviews?.toLocaleString()||0} reviews</div></div>
+        <button class="btn-add" onclick="addCart('${p.id}','${p.name}')">${p.inStock?"Add to Cart":"Sold Out"}</button>
+      </div>
+    </div>`).join("");
+}
+
+async function addCart(id,name){
+  const r=await api("/api/cart","POST",{productId:id,quantity:1});
+  toast(r?.message||`${name} added to cart ✓`);
+}
+
+async function loadStats(){
+  const r=await api("/api/stats");
+  if(r?.stats){
+    document.getElementById("s-products").textContent=r.stats.products;
+    document.getElementById("s-rating").textContent=r.stats.avgRating;
+    document.getElementById("s-reviews").textContent=((r.stats.totalReviews||0)/1000).toFixed(1)+"K";
+    document.getElementById("s-instock").textContent=r.stats.inStock;
+  }
+}
+
+loadProducts();loadStats();
+</script></body></html>
