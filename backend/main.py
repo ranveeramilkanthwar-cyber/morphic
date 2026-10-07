@@ -75,3 +75,5 @@ if __name__=="__main__":
 <!-- feat: GET /api/products with filtering -->
 
 <!-- feat: GET /api/products/:id single product -->
+
+<!-- feat: GET /api/morphic-effect dynamic wave data -->
