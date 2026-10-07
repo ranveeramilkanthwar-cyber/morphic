@@ -81,3 +81,5 @@ if __name__=="__main__":
 <!-- feat: POST /api/cart add to cart endpoint -->
 
 <!-- feat: POST /api/contact with ticket generation -->
+
+<!-- feat: GET /api/stats platform metrics -->
