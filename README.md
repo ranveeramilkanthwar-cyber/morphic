@@ -13,3 +13,5 @@ cd backend && pip install -r requirements.txt && python main.py
 ```
 
 <!-- chore: init morphic liquid crystal product platform -->
+
+<!-- docs: add FastAPI setup and endpoints guide -->
